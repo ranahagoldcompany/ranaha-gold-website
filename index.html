@@ -528,7 +528,7 @@
             </div>
             <div class="rate-foot">
               <span class="updated" id="updated">Updating…</span>
-              <span class="src">Market: <a href="#" id="srcLink">live feed</a></span>
+              <span class="src">Source: <span id="srcLink">RANAHA daily rate</span></span>
             </div>
           </div>
         </div>
@@ -1190,27 +1190,42 @@
      GOLD RATE WIDGET
      ============================================================ */
   const OFFICE_RATE_22K = 71850;
-  const GOLD_API_KEY = "";
+  const TROY_OUNCE_GRAMS = 31.1035;
   const KARAT_PURITY = { 24: 0.999, 22: 0.916, 21: 0.875, 18: 0.750, 14: 0.585, 9: 0.375 };
   const RANGE_SPREAD = 0.03;
+  const RATES_POLL_MS = 10 * 60 * 1000; // 10 minutes
 
   const fmt = n => "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits:0});
   const setVal = (id, v) => { document.getElementById(id).innerHTML = fmt(v) + '<small>/10g</small>'; };
   function showOffice(){ setVal("officeRate", OFFICE_RATE_22K); }
 
-  async function loadMarketRate(){
-    const PLACEHOLDER = 74120;
+  /* ============================================================
+     LIVE RATES — sourced from your own Supabase "gold_rates" table,
+     not a foreign market-data API. You (or your rate-setter) enter
+     the real day's rate directly in Supabase; the site just reads
+     and displays whatever is stored there, refreshing every 10 min.
+     The public key can only READ this table (see RLS policy) —
+     it can never write to it, so the displayed rate can't be
+     tampered with from outside.
+     ============================================================ */
+  let currentOfficeRate22k = OFFICE_RATE_22K;
+
+  async function loadRatesFromSupabase(){
     try{
-      if(!GOLD_API_KEY) throw new Error("no-key");
-      const res = await fetch("https://www.goldapi.io/api/XAU/INR", { headers:{ "x-access-token": GOLD_API_KEY } });
-      if(!res.ok) throw new Error("fetch-failed");
-      const data = await res.json();
-      const per10g = Math.round((data.price_gram_24k || (data.price/31.1035)) * 10);
-      setVal("marketRate", per10g);
-      document.getElementById("srcLink").textContent = "goldapi.io";
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/gold_rates?id=eq.1&select=market_rate_24k,purchase_rate_22k`,
+        { headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` } }
+      );
+      if(!res.ok) throw new Error('fetch-failed');
+      const rows = await res.json();
+      if(!rows.length) throw new Error('no-data');
+      const row = rows[0];
+      setVal("marketRate", Math.round(row.market_rate_24k));
+      setVal("officeRate", Math.round(row.purchase_rate_22k));
+      currentOfficeRate22k = row.purchase_rate_22k;
+      document.getElementById("srcLink").textContent = "RANAHA daily rate";
     }catch(e){
-      setVal("marketRate", PLACEHOLDER);
-      document.getElementById("srcLink").textContent = "sample rate";
+      document.getElementById("srcLink").textContent = "sample rate (offline)";
     }
     stamp();
   }
@@ -1220,7 +1235,8 @@
       "Updated " + now.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   }
   showOffice();
-  loadMarketRate();
+  loadRatesFromSupabase();
+  setInterval(loadRatesFromSupabase, RATES_POLL_MS);
 
   /* ============================================================
      MOBILE MENU
@@ -1316,7 +1332,7 @@
     else if(isNaN(netWeight) || netWeight <= 0){ message = 'Please enter the net gold weight in grams.'; }
     else if(netWeight > ornWeight){ message = 'Net gold weight can\'t be more than the ornament weight.'; }
     if(message){ errEl.textContent = message; errEl.classList.add('show'); return; }
-    const ratePerKaratPer10g = OFFICE_RATE_22K * (KARAT_PURITY[karat] / KARAT_PURITY[22]);
+    const ratePerKaratPer10g = currentOfficeRate22k * (KARAT_PURITY[karat] / KARAT_PURITY[22]);
     const estimate = (netWeight / 10) * ratePerKaratPer10g;
     const low = estimate * (1 - RANGE_SPREAD);
     const high = estimate * (1 + RANGE_SPREAD);
