@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RANAHA Gold Company — Real Gold, Real Value</title>
+<style>
+  :root{
+    --navy:#081341; --navy-2:#0B1A52; --royal:#3B60AE; --electric:#1635EE;
+    --gold:#F8E4A5; --gold-deep:#E8C98F; --ink:#0C1330; --paper:#FBFAF6; --paper-2:#F2EFE6;
+    --line:#E4E0D2; --line-d:#22306E; --muted:#5A627E; --muted-d:#9DB0E6;
+    --radius:18px; --maxw:1180px;
+    --font-display:"Georgia","Times New Roman",serif;
+    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  #top, #rate, #services, #journey, #why, #partner, #sell{scroll-margin-top:96px}
+  body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--royal)}
+  .eyebrow.on-dark{color:var(--gold)}
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.08}
+  .mark{display:inline-block;width:34px;height:34px;flex:none}
+  .mark svg{width:100%;height:100%;display:block}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(8,19,65,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-d)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff}
+  .brand-name{font-family:var(--font-display);font-size:17px;letter-spacing:.04em;line-height:1}
+  .brand-name small{display:block;font-family:var(--font-body);font-size:9px;letter-spacing:.34em;color:var(--gold);margin-top:3px}
+  nav.links{display:flex;gap:26px}
+  nav.links a{color:#D7DEF4;font-size:14px;font-weight:500;letter-spacing:.01em;transition:color .2s}
+  nav.links a:hover{color:var(--gold)}
+  .nav-cta{background:var(--gold);color:var(--navy);font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;letter-spacing:.02em;transition:transform .15s, box-shadow .2s;border:none;cursor:pointer;font-family:inherit}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(248,228,165,.25)}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:6px;line-height:1}
+
+  .mobile-menu{display:none;max-height:0;overflow:hidden;background:var(--navy-2);border-bottom:1px solid var(--line-d);transition:max-height .3s ease}
+  .mobile-menu.show{max-height:460px}
+  .mobile-menu-inner{padding:8px 24px 20px;display:flex;flex-direction:column}
+  .mobile-menu a{color:#D7DEF4;font-size:15px;font-weight:500;padding:13px 4px;border-bottom:1px solid var(--line-d)}
+  .mobile-menu a:last-of-type{border-bottom:0}
+  .mobile-menu .nav-cta{margin-top:14px;text-align:center;padding:13px 18px;font-size:14px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 85% -10%, rgba(59,96,174,.55), transparent 60%),linear-gradient(180deg,var(--navy) 0%, #060E33 100%);color:#fff;padding:84px 0 100px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .hero h1{font-size:clamp(38px,5.4vw,68px);color:#fff;margin:18px 0 22px}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p.lead{font-size:18px;color:var(--muted-d);max-width:30em;margin-bottom:32px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px;cursor:pointer;border:1px solid transparent;transition:transform .15s,background .2s,box-shadow .2s;font-family:inherit}
+  .btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(248,228,165,.3)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-watermark{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:520px;opacity:.06;pointer-events:none}
+  .hero-watermark svg{width:100%;height:auto}
+
+  /* ---------- FLIP CARD ---------- */
+  .flip-scene{perspective:1800px}
+  .flip-card{position:relative;width:100%;min-height:380px;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip-card.flipped{transform:rotateY(180deg)}
+  .flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .flip-face.back{transform:rotateY(180deg)}
+  .rate-card{background:rgba(255,255,255,.04);border:1px solid var(--line-d);border-radius:var(--radius);padding:26px;backdrop-filter:blur(4px);box-shadow:0 30px 60px rgba(0,0,0,.35);height:100%}
+  .rate-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .rate-head .ttl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .live-dot{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--muted-d);letter-spacing:.1em;text-transform:uppercase}
+  .live-dot i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  .rate-rows{display:grid;gap:14px;margin-top:18px}
+  .rate-row{display:flex;align-items:flex-end;justify-content:space-between;padding:16px 18px;border-radius:12px;border:1px solid var(--line-d);background:linear-gradient(180deg,rgba(59,96,174,.10),rgba(59,96,174,0))}
+  .rate-row.office{background:linear-gradient(180deg,rgba(248,228,165,.14),rgba(248,228,165,.03));border-color:rgba(248,228,165,.4)}
+  .rate-row .label{font-size:12.5px;color:var(--muted-d);letter-spacing:.04em}
+  .rate-row .label b{display:block;color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:2px}
+  .rate-row.office .label b{color:var(--gold)}
+  .rate-val{font-family:var(--font-display);font-size:30px;line-height:1;color:#fff;white-space:nowrap}
+  .rate-row.office .rate-val{color:var(--gold)}
+  .rate-val small{font-family:var(--font-body);font-size:12px;color:var(--muted-d);margin-left:4px}
+  .rate-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:11.5px;color:var(--muted-d)}
+  .rate-foot .src a{color:var(--muted-d);text-decoration:underline;text-underline-offset:2px}
+
+  .calc-card{background:rgba(255,255,255,.04);border:1px solid var(--line-d);border-radius:var(--radius);padding:22px 24px;backdrop-filter:blur(4px);box-shadow:0 30px 60px rgba(0,0,0,.35);height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .calc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .calc-head .ttl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .calc-close{background:transparent;border:1px solid var(--line-d);color:var(--muted-d);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s}
+  .calc-close:hover{border-color:var(--gold);color:var(--gold)}
+  .calc-fields{transition:filter .35s ease, opacity .35s ease}
+  .calc-fields.blurred{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:11.5px;color:var(--muted-d);letter-spacing:.04em;margin-bottom:6px}
+  .field input, .field select{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line-d);border-radius:9px;padding:10px 12px;color:#fff;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s,background .2s}
+  .field input::placeholder{color:#6b76a0}
+  .field input:focus, .field select:focus{border-color:var(--gold);background:rgba(255,255,255,.09)}
+  .field select option{background:var(--navy);color:#fff}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .toggle-group{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line-d);border-radius:9px;padding:3px;gap:3px}
+  .toggle-opt{flex:1;text-align:center;padding:9px 10px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--muted-d);cursor:pointer;transition:background .2s,color .2s;user-select:none;border:none;background:transparent;font-family:inherit}
+  .toggle-opt.active{background:var(--gold);color:var(--navy)}
+  .calc-btn{margin-top:6px;width:100%;justify-content:center;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px;padding:12px;border-radius:9px;border:none;cursor:pointer;transition:transform .15s,box-shadow .2s;font-family:inherit}
+  .calc-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(248,228,165,.25)}
+  .calc-btn-simple{display:block;width:100%;text-align:center;margin-top:10px;padding:6px;background:none;border:none;color:var(--muted-d);font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+  .calc-btn-simple:hover{color:var(--gold)}
+  .calc-error{margin-top:10px;font-size:12px;color:#f4a3a3;display:none}
+  .calc-error.show{display:block}
+  .calc-overlay{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;background:linear-gradient(180deg,rgba(8,19,65,.55),rgba(8,19,65,.72));opacity:0;transition:opacity .35s ease}
+  .calc-overlay.show{display:flex;opacity:1}
+  .calc-overlay .r-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+  .calc-overlay .r-range{font-family:var(--font-display);font-size:clamp(26px,4vw,34px);color:#fff;line-height:1.15}
+  .calc-overlay .r-range b{color:var(--gold);font-weight:400}
+  .calc-overlay .r-note{font-size:11.5px;color:var(--muted-d);margin-top:10px;max-width:26em}
+  .calc-overlay .r-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+  .calc-overlay .r-actions .btn{padding:11px 20px;font-size:13.5px}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:90px 0}
+  .sec-head{max-width:42em;margin-bottom:46px}
+  .sec-head h2{font-size:clamp(28px,3.6vw,42px);margin:14px 0 0}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+  .sec-head-row .sec-head{margin-bottom:0}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--paper)}
+  .svc-strip{display:flex;gap:14px;height:460px}
+  .svc-strip-item{position:relative;flex:1 1 0%;min-width:64px;border-radius:18px;overflow:hidden;cursor:pointer;transition:flex .6s cubic-bezier(.4,0,.2,1), box-shadow .45s ease;display:flex;flex-direction:column;justify-content:space-between;padding:26px 22px;color:#fff;box-shadow:0 0 0 0 rgba(248,228,165,0)}
+  .svc-strip-item.active{flex:3.4 1 0%;animation:svcGlow 2.4s ease-in-out infinite}
+  @keyframes svcGlow{0%,100%{box-shadow:0 0 0 2px var(--gold), 0 0 22px 3px rgba(248,228,165,.35), 0 24px 50px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 2px var(--gold), 0 0 42px 9px rgba(248,228,165,.55), 0 24px 50px rgba(0,0,0,.35)}}
+  .ssi-bg{position:absolute;inset:0;z-index:0}
+  .svc-strip-item:nth-child(1) .ssi-bg{background:linear-gradient(165deg,var(--navy) 0%,#060E33 100%)}
+  .svc-strip-item:nth-child(2) .ssi-bg{background:linear-gradient(165deg,var(--royal) 0%,#1c2c56 100%)}
+  .svc-strip-item:nth-child(3) .ssi-bg{background:linear-gradient(165deg,#0B1A52 0%,var(--navy) 100%)}
+  .svc-strip-item:nth-child(4) .ssi-bg{background:linear-gradient(165deg,#26407e 0%,var(--navy) 100%)}
+  .svc-strip-item:nth-child(5) .ssi-bg{background:linear-gradient(165deg,var(--royal) 0%,#0B1A52 100%)}
+  .svc-strip-item.active .ssi-bg{background:#fff!important}
+  .svc-strip-item.active .ssi-bg::after{background:none}
+  .ssi-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(3,8,35,.82) 0%, rgba(3,8,35,.28) 42%, rgba(3,8,35,.12) 62%, rgba(3,8,35,.4) 100%)}
+  .ssi-icon{position:relative;z-index:2;width:44px;height:44px;border-radius:12px;flex:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+  .ssi-icon svg{width:22px;height:22px;color:var(--gold)}
+  .ssi-collapsed{position:relative;z-index:2;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:14.5px;letter-spacing:.03em;white-space:nowrap}
+  .svc-strip-item.active .ssi-collapsed{display:none}
+  .svc-strip-item:not(.active) .ssi-expanded{display:none}
+  .ssi-expanded{position:relative;z-index:2;opacity:0;transform:translateY(6px);transition:opacity .4s ease .08s,transform .4s ease .08s}
+  .svc-strip-item.active .ssi-expanded{opacity:1;transform:translateY(0);display:block}
+  .ssi-tag{display:inline-block;background:var(--gold);color:var(--navy);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:12px}
+  .ssi-expanded h3{color:#fff;font-size:clamp(19px,2vw,23px);margin-bottom:9px}
+  .ssi-expanded p{color:var(--muted-d);font-size:13.5px;max-width:24em;margin-bottom:14px;line-height:1.55}
+  .ssi-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted-d);margin-bottom:6px}
+  .ssi-meta span:nth-child(2){opacity:.5}
+  .ssi-expanded .svc-link{color:var(--gold);font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .svc-strip-item.active .ssi-icon{background:var(--navy);border-color:var(--navy)}
+  .svc-strip-item.active .ssi-expanded h3{color:var(--navy)}
+  .svc-strip-item.active .ssi-expanded p{color:var(--muted)}
+  .svc-strip-item.active .ssi-meta{color:var(--muted)}
+  .svc-strip-item.active .ssi-meta span:nth-child(2){opacity:.6}
+  .svc-strip-item.active .ssi-expanded .svc-link{color:var(--royal)}
+
+  /* ---------- JOURNEY / PROCESS ---------- */
+  .journey{background:var(--paper-2)}
+  .mandate-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--gold);font-weight:700;font-size:13px;padding:12px 20px;border-radius:999px;border:none;cursor:pointer;transition:transform .15s,box-shadow .2s;font-family:inherit;white-space:nowrap}
+  .mandate-btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(8,19,65,.2)}
+  .process-shell{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(8,19,65,.08)}
+  .process-steps{border-right:1px solid var(--line);background:var(--paper-2)}
+  .p-step{display:flex;align-items:center;gap:16px;padding:22px 26px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .35s,color .3s;position:relative;background:#fff;overflow:hidden}
+  .p-step:last-child{border-bottom:0}
+  .p-step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);transform:scaleY(0);transition:transform .3s;z-index:2}
+  .p-step:hover:not(.active){background:var(--paper-2)}
+  .p-step.active{background:linear-gradient(120deg, var(--navy) 0%, var(--royal) 140%)}
+  .p-step.active::before{transform:scaleY(1)}
+  .p-step .num{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--royal);color:var(--royal);font-family:var(--font-display);font-size:16px;transition:background .3s,color .3s,border-color .3s;position:relative;z-index:2}
+  .p-step.active .num{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .p-step .p-txt{position:relative;z-index:2}
+  .p-step .p-txt h4{font-family:var(--font-body);font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:3px;transition:color .3s}
+  .p-step .p-txt p{font-size:12.5px;color:var(--muted);line-height:1.4;transition:color .3s}
+  .p-step.active .p-txt h4{color:#fff}
+  .p-step.active .p-txt p{color:var(--muted-d)}
+  .p-progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(8,19,65,.08);z-index:2}
+  .p-step.active .p-progress{background:rgba(255,255,255,.18)}
+  .p-progress-fill{height:100%;width:0%;background:var(--gold)}
+  .p-progress-fill.running{animation-name:pFill;animation-timing-function:linear;animation-fill-mode:forwards}
+  @keyframes pFill{from{width:0%}to{width:100%}}
+  .process-detail{padding:40px 42px;display:flex;flex-direction:column;justify-content:center;position:relative;background:radial-gradient(120% 90% at 100% 0%, rgba(59,96,174,.55), transparent 60%),linear-gradient(150deg, var(--navy) 0%, #060E33 100%);color:#fff}
+  .process-detail .pd-num{display:inline-block;font-family:var(--font-body);font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--navy);background:var(--gold);padding:5px 12px;border-radius:999px;margin-bottom:14px;width:fit-content}
+  .process-detail h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px;color:#fff;transition:opacity .2s}
+  .process-detail .pd-desc{font-size:14.5px;color:var(--muted-d);margin-bottom:20px;max-width:34em}
+  .process-detail .pd-list{display:grid;gap:10px}
+  .process-detail .pd-item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#D7DEF4}
+  .process-detail .pd-item .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none}
+  .journey-note{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}
+  .journey-note b{color:var(--royal)}
+
+  /* ---------- MANDATORIES MODAL ---------- */
+  .modal-overlay{position:fixed;inset:0;background:rgba(8,19,65,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:200;padding:24px;opacity:0;transition:opacity .25s ease}
+  .modal-overlay.show{display:flex;opacity:1}
+  .modal-card{background:#fff;border-radius:20px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 40px 100px rgba(0,0,0,.35);transform:translateY(16px);transition:transform .25s ease}
+  .modal-overlay.show .modal-card{transform:translateY(0)}
+  .modal-head{position:sticky;top:0;background:var(--navy);color:#fff;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;border-radius:20px 20px 0 0}
+  .modal-head h3{color:#fff;font-size:20px}
+  .modal-head .eyebrow{display:block;margin-bottom:4px}
+  .modal-close{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;flex:none;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .modal-close:hover{background:rgba(255,255,255,.2)}
+  .modal-body{padding:28px 30px 32px}
+  .modal-body > p.intro{font-size:13.5px;color:var(--muted);margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .m-rule{display:flex;gap:16px;margin-bottom:22px}
+  .m-rule:last-child{margin-bottom:0}
+  .m-rule .m-num{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--paper-2);border:1.5px solid var(--royal);color:var(--royal);font-weight:700;font-size:13px}
+  .m-rule.critical .m-num{background:#FBEAEA;border-color:#C24B4B;color:#C24B4B}
+  .m-rule h5{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:5px}
+  .m-rule p{font-size:13px;color:var(--muted);line-height:1.55}
+  .m-rule.critical p{color:#8a3a3a}
+
+  /* ---------- WHY RANAHA ---------- */
+  .why-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:44px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:30px 10px}
+  .why-stat{text-align:center;padding:0 14px;border-right:1px solid var(--line)}
+  .why-stat:last-child{border-right:0}
+  .why-stat .n{font-family:var(--font-display);font-size:clamp(24px,2.6vw,32px);color:var(--royal);line-height:1}
+  .why-stat .l{font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-top:6px;line-height:1.35}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:6px}
+  .why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;transition:transform .2s,box-shadow .25s,border-color .2s;display:flex;flex-direction:column}
+  .why-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(8,19,65,.10);border-color:var(--royal)}
+  .why-ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--gold);margin-bottom:16px;flex:none}
+  .why-ic svg{width:21px;height:21px}
+  .why-card h3{font-family:var(--font-body);font-weight:700;font-size:16px;margin-bottom:7px;letter-spacing:.01em}
+  .why-card p{font-size:14px;color:var(--muted)}
+  .why-detail{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px}
+  .why-detail div{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--muted)}
+  .why-detail div .dot{width:4px;height:4px;border-radius:50%;background:var(--royal);margin-top:6px;flex:none}
+  .why-note{margin-top:34px;font-size:13px;color:var(--muted);text-align:center}
+  .why-note b{color:var(--royal)}
+
+  /* ---------- PARTNERSHIP TEASER (home page) ---------- */
+  .partner{background:radial-gradient(120% 120% at 0% 0%, rgba(59,96,174,.5), transparent 55%),linear-gradient(180deg,#060E33,var(--navy));color:#fff;border-radius:28px;overflow:hidden;position:relative}
+  .partner-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:54px 50px}
+  .partner h2{font-size:clamp(26px,3.4vw,38px);color:#fff}
+  .partner h2 em{font-style:italic;color:var(--gold)}
+  .partner p{color:var(--muted-d);font-size:15.5px;margin:16px 0 26px;max-width:34em}
+  .partner-stats{display:flex;gap:34px;flex-wrap:wrap}
+  .pstat .n{font-family:var(--font-display);font-size:34px;color:var(--gold);line-height:1}
+  .pstat .l{font-size:12px;color:var(--muted-d);letter-spacing:.04em;margin-top:4px}
+  .partner-card{background:rgba(255,255,255,.05);border:1px solid var(--line-d);border-radius:18px;padding:26px}
+  .partner-card .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line-d);font-size:14px}
+  .partner-card .row:last-child{border-bottom:0}
+  .partner-card .row span:first-child{color:var(--muted-d)}
+  .partner-card .row span:last-child{color:#fff;font-weight:600}
+
+  /* ---------- SELL GOLD / CUSTOMER FORM ---------- */
+  .sell{background:var(--paper-2)}
+  .sell-shell{display:grid;grid-template-columns:.95fr 1.05fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(8,19,65,.08)}
+  .sell-side{background:radial-gradient(120% 100% at 0% 0%, rgba(59,96,174,.45), transparent 60%),linear-gradient(180deg,#060E33,var(--navy));color:#fff;padding:46px 40px;display:flex;flex-direction:column;justify-content:center}
+  .sell-side h3{font-size:clamp(24px,2.8vw,30px);color:#fff;margin-bottom:14px}
+  .sell-side h3 em{font-style:italic;color:var(--gold)}
+  .sell-side p{font-size:14.5px;color:var(--muted-d);margin-bottom:26px}
+  .sell-points{display:grid;gap:14px}
+  .sell-point{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:#D7DEF4}
+  .sell-point .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:6px;flex:none}
+  .sell-form{padding:46px 44px}
+  .sell-form h4{font-family:var(--font-body);font-weight:700;font-size:17px;color:var(--ink);margin-bottom:4px}
+  .sell-form .sub{font-size:13px;color:var(--muted);margin-bottom:22px}
+  .sf-carry{display:none;align-items:center;gap:10px;font-size:12.5px;color:var(--royal);background:var(--paper-2);border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin-bottom:18px}
+  .sf-carry.show{display:flex}
+  .sf-field{margin-bottom:16px}
+  .sf-field label{display:block;font-size:12px;color:var(--muted);letter-spacing:.03em;margin-bottom:6px;font-weight:600}
+  .sf-field input, .sf-field select, .sf-field textarea{width:100%;background:var(--paper-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--ink);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s,background .2s}
+  .sf-field textarea{resize:vertical;min-height:70px}
+  .sf-field input:focus, .sf-field select:focus, .sf-field textarea:focus{border-color:var(--royal);background:#fff}
+  .sf-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .sf-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .sf-submit{width:100%;justify-content:center;margin-top:6px;background:var(--navy);color:var(--gold);font-weight:700;font-size:14.5px;padding:13px;border-radius:999px;border:none;cursor:pointer;transition:transform .15s,box-shadow .2s;font-family:inherit;display:flex;align-items:center;gap:8px}
+  .sf-submit:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(8,19,65,.25)}
+  .sf-confirm{display:none;text-align:center;padding:30px 10px}
+  .sf-confirm.show{display:block}
+  .sf-confirm .tick{width:56px;height:56px;border-radius:50%;background:var(--paper-2);border:1.5px solid var(--royal);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--royal)}
+  .sf-confirm h4{font-size:19px;margin-bottom:8px}
+  .sf-confirm p{font-size:13.5px;color:var(--muted);max-width:26em;margin:0 auto}
+  .sf-confirm .ref{margin-top:14px;font-size:12.5px;color:var(--royal);font-weight:600;letter-spacing:.02em}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy);color:#C7D0EC;padding:60px 0 28px;border-top:1px solid var(--line-d)}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;padding-bottom:40px;border-bottom:1px solid var(--line-d)}
+  .foot-brand .brand-name{color:#fff}
+  .foot-brand p{font-size:13.5px;color:var(--muted-d);margin-top:16px;max-width:26em}
+  .foot-col h5{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:600}
+  .foot-col a{display:block;font-size:14px;color:#C7D0EC;margin-bottom:10px;transition:color .2s}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:22px;font-size:12.5px;color:var(--muted-d);flex-wrap:wrap;gap:10px}
+  .foot-bottom .init{display:flex;align-items:center;gap:8px}
+
+  /* ================================================================
+     PARTNERSHIP PAGE
+     ================================================================ */
+  #partnershipView{display:none}
+  .pp-nav{position:sticky;top:0;z-index:50;background:rgba(8,19,65,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-d)}
+  .pp-nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .pp-back{display:inline-flex;align-items:center;gap:8px;color:#D7DEF4;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line-d);padding:9px 16px;border-radius:999px;cursor:pointer;transition:border-color .2s,color .2s;font-family:inherit}
+  .pp-back:hover{border-color:var(--gold);color:var(--gold)}
+
+  .pp-hero{position:relative;overflow:hidden;background:radial-gradient(130% 90% at 90% -10%, rgba(59,96,174,.5), transparent 60%),linear-gradient(180deg,var(--navy) 0%, #060E33 100%);color:#fff;padding:76px 0 60px}
+  .pp-hero h1{font-size:clamp(34px,5vw,58px);color:#fff;margin:18px 0 20px;max-width:16em}
+  .pp-hero h1 em{font-style:italic;color:var(--gold)}
+  .pp-hero p.lead{font-size:17px;color:var(--muted-d);max-width:34em;margin-bottom:30px}
+  .pp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+  .pp-stat{background:rgba(255,255,255,.05);border:1px solid var(--line-d);border-radius:14px;padding:20px 16px;text-align:center}
+  .pp-stat .n{font-family:var(--font-display);font-size:clamp(22px,2.4vw,30px);color:var(--gold)}
+  .pp-stat .l{font-size:11px;color:var(--muted-d);margin-top:6px;letter-spacing:.02em;line-height:1.35}
+
+  .pp-benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:6px}
+  .pp-benefit{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;transition:transform .2s,box-shadow .25s,border-color .2s}
+  .pp-benefit:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(8,19,65,.10);border-color:var(--royal)}
+  .pp-benefit .pp-ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--gold);margin-bottom:14px}
+  .pp-benefit .pp-ic svg{width:21px;height:21px}
+  .pp-benefit h3{font-family:var(--font-body);font-weight:700;font-size:15.5px;margin-bottom:7px}
+  .pp-benefit p{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+  .pp-compare{background:var(--paper-2)}
+  .pp-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .pp-compare-card{border-radius:var(--radius);padding:32px 30px}
+  .pp-compare-card.we{background:linear-gradient(150deg,var(--navy) 0%,#060E33 100%);color:#fff}
+  .pp-compare-card.you{background:#fff;border:1px solid var(--line)}
+  .pp-compare-card h3{font-size:19px;margin-bottom:18px}
+  .pp-compare-card.we h3{color:#fff}
+  .pp-compare-card.you h3{color:var(--ink)}
+  .pp-compare-list{display:grid;gap:13px}
+  .pp-compare-item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+  .pp-compare-card.we .pp-compare-item{color:#D7DEF4}
+  .pp-compare-card.you .pp-compare-item{color:var(--ink)}
+  .pp-compare-item svg{width:16px;height:16px;flex:none;margin-top:2px}
+  .pp-compare-card.we .pp-compare-item svg{color:var(--gold)}
+  .pp-compare-card.you .pp-compare-item svg{color:var(--royal)}
+
+  /* --- Partnership roadmap (interactive) --- */
+  .pp-roadmap{margin-top:6px}
+  .pp-road-track{position:relative;margin-bottom:36px}
+  .pp-road-line{position:absolute;top:19px;left:5%;right:5%;height:3px;background:var(--line);border-radius:2px;z-index:0}
+  .pp-road-line-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--royal),var(--gold));border-radius:2px;transition:width .5s ease}
+  .pp-road-nodes{display:flex;justify-content:space-between;position:relative;z-index:1}
+  .pp-road-node{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:inherit;flex:1;padding:4px}
+  .pp-road-dot{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:16px;transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
+  .pp-road-node.active .pp-road-dot{background:var(--navy);border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 5px rgba(248,228,165,.18)}
+  .pp-road-label{font-size:12.5px;font-weight:600;color:var(--muted);text-align:center;transition:color .3s}
+  .pp-road-node.active .pp-road-label{color:var(--navy)}
+  .pp-road-detail{background:linear-gradient(150deg,var(--navy) 0%,#060E33 100%);border-radius:var(--radius);padding:36px 40px;color:#fff;min-height:180px;position:relative;overflow:hidden}
+  .pp-road-detail::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle, rgba(248,228,165,.12), transparent 70%);pointer-events:none}
+  .pp-road-num{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--navy);background:var(--gold);padding:5px 12px;border-radius:999px;margin-bottom:14px;position:relative;z-index:1}
+  .pp-road-detail h3{color:#fff;font-size:clamp(20px,2.4vw,26px);margin-bottom:10px;position:relative;z-index:1}
+  .pp-road-desc{color:var(--muted-d);font-size:14px;max-width:40em;margin-bottom:16px;position:relative;z-index:1}
+  .pp-road-list{display:grid;gap:8px;position:relative;z-index:1}
+  .pp-road-list div{display:flex;gap:8px;font-size:13px;color:#D7DEF4;align-items:flex-start}
+  .pp-road-list div span{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none}
+
+  .pp-earnings-card{background:linear-gradient(150deg,var(--navy) 0%,#060E33 100%);color:#fff;border-radius:var(--radius);padding:40px 42px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+  .pp-earnings-card h3{color:#fff;font-size:clamp(20px,2.4vw,26px);margin-bottom:12px}
+  .pp-earnings-card p{color:var(--muted-d);font-size:14px;line-height:1.6}
+  .pp-earnings-note{font-size:11.5px;color:var(--muted-d);opacity:.8;margin-top:14px}
+  .pp-earnings-calc{background:rgba(255,255,255,.06);border:1px solid var(--line-d);border-radius:14px;padding:24px}
+  .pp-ec-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line-d);font-size:13px}
+  .pp-ec-row:last-child{border-bottom:0;padding-top:14px}
+  .pp-ec-row span:first-child{color:var(--muted-d)}
+  .pp-ec-row span:last-child{color:#fff;font-weight:600}
+  .pp-ec-row.total span:last-child{color:var(--gold);font-family:var(--font-display);font-size:20px}
+
+  .pp-faq-item{border-bottom:1px solid var(--line)}
+  .pp-faq-item:first-child{border-top:1px solid var(--line)}
+  .pp-faq-q{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 4px;cursor:pointer;background:none;border:none;width:100%;text-align:left;font-family:inherit}
+  .pp-faq-q span{font-size:15.5px;font-weight:600;color:var(--ink)}
+  .pp-faq-q .pp-faq-icon{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--royal);color:var(--royal);flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .3s,background .3s,color .3s}
+  .pp-faq-item.open .pp-faq-q .pp-faq-icon{background:var(--navy);border-color:var(--navy);color:var(--gold);transform:rotate(45deg)}
+  .pp-faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .pp-faq-a-inner{padding:0 4px 22px;font-size:13.5px;color:var(--muted);line-height:1.6;max-width:44em}
+
+  .pp-apply{background:var(--paper-2)}
+  .pp-final-cta{text-align:center;padding:6px 0 0}
+  .pp-final-cta p{color:var(--muted);font-size:13.5px;margin-top:10px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:920px){
+    header.nav > .wrap.nav-inner nav.links, header.nav > .wrap.nav-inner .nav-cta{display:none}
+    .burger{display:block}
+    .mobile-menu{display:block}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-watermark{display:none}
+    .why-grid{grid-template-columns:1fr}
+    .why-stats{grid-template-columns:repeat(2,1fr);gap:20px 10px}
+    .why-stat{border-right:0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+    .why-stat:nth-last-child(-n+2){border-bottom:0;padding-bottom:0}
+    .partner-inner{grid-template-columns:1fr;padding:38px 28px}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:26px}
+    .sell-shell{grid-template-columns:1fr}
+    .sf-row-2,.sf-row-3{grid-template-columns:1fr}
+    .flip-card{min-height:420px}
+    .process-shell{grid-template-columns:1fr}
+    .process-steps{border-right:0;border-bottom:1px solid var(--line)}
+    .process-detail{padding:30px 26px}
+    .sec-head-row{flex-direction:column;align-items:flex-start}
+    .pp-stats{grid-template-columns:repeat(2,1fr)}
+    .pp-benefits-grid{grid-template-columns:1fr}
+    .pp-compare-grid{grid-template-columns:1fr}
+    .pp-earnings-card{grid-template-columns:1fr;padding:30px 26px}
+    .pp-road-label{font-size:10.5px}
+    .pp-road-detail{padding:28px 24px}
+  }
+
+  @media(max-width:600px){
+    .wrap{padding:0 18px}
+    .nav-inner{height:60px}
+    #top, #rate, #services, #journey, #why, #partner, #sell{scroll-margin-top:76px}
+    .brand-name{font-size:15px}
+    .mark{width:28px;height:28px}
+    section{padding:56px 0}
+    .hero{padding:44px 0 64px}
+    .hero p.lead{font-size:15.5px}
+    .hero-ctas{flex-direction:column;align-items:stretch}
+    .hero-ctas .btn{width:100%;justify-content:center;padding:14px 20px}
+    .rate-card,.calc-card{padding:20px 18px}
+    .rate-val{font-size:24px}
+    .rate-row{padding:13px 14px}
+    .flip-card{min-height:460px}
+    .calc-overlay{padding:20px}
+    .calc-overlay .r-range{font-size:24px}
+    .row-2{grid-template-columns:1fr;gap:10px}
+    .sec-head{margin-bottom:32px}
+    .sec-head h2{font-size:26px}
+    .svc-strip-item{padding:20px 18px}
+    .why-card{padding:22px 20px}
+    .why-stats{padding:22px 8px}
+    .why-stat .n{font-size:22px}
+    .partner-inner{padding:30px 20px;gap:28px}
+    .partner-stats{gap:22px}
+    .pstat .n{font-size:28px}
+    .partner-card{padding:20px}
+    .sell-side{padding:34px 24px}
+    .sell-form{padding:34px 22px}
+    .foot-grid{grid-template-columns:1fr;gap:28px}
+    .foot-bottom{flex-direction:column;align-items:flex-start;gap:6px}
+    .p-step{padding:16px 18px;gap:12px}
+    .p-step .num{width:32px;height:32px;font-size:14px}
+    .process-detail{padding:24px 20px}
+    .mandate-btn{width:100%;justify-content:center}
+    .modal-head{padding:20px 20px}
+    .modal-body{padding:20px 20px 26px}
+    .pp-hero{padding:36px 0 44px}
+    .pp-stats{grid-template-columns:1fr 1fr;gap:10px}
+    .pp-earnings-card{padding:24px 20px}
+    .pp-road-dot{width:32px;height:32px;font-size:13px}
+    .pp-road-label{display:none}
+    .pp-road-line{top:15px}
+    .pp-road-detail{padding:22px 20px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME VIEW ================= -->
+<div id="homeView">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M20 84 V22 H58 a20 20 0 0 1 0 40 H40 L72 84" stroke="#F8E4A5" stroke-width="8" stroke-linecap="square"/>
+          <path d="M30 72 V40 H52 V58 H40" stroke="#fff" stroke-width="7" stroke-linecap="square" opacity=".9"/>
+        </svg>
+      </span>
+      <span class="brand-name">RANAHA GOLD<small>REAL GOLD · REAL VALUE</small></span>
+    </a>
+    <nav class="links">
+      <a href="#rate">Gold Rate</a>
+      <a href="#services">Services</a>
+      <a href="#journey">How It Works</a>
+      <a href="#why">Why RANAHA</a>
+      <a href="#partner">Partnership</a>
+    </nav>
+    <button class="nav-cta" onclick="document.getElementById('sell').scrollIntoView({behavior:'smooth'})">Sell Gold</button>
+    <button class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-inner">
+      <a href="#rate" onclick="closeMobileMenu()">Gold Rate</a>
+      <a href="#services" onclick="closeMobileMenu()">Services</a>
+      <a href="#journey" onclick="closeMobileMenu()">How It Works</a>
+      <a href="#why" onclick="closeMobileMenu()">Why RANAHA</a>
+      <a href="#partner" onclick="closeMobileMenu()">Partnership</a>
+      <button class="nav-cta" onclick="closeMobileMenu();document.getElementById('sell').scrollIntoView({behavior:'smooth'})">Sell Gold →</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-watermark" aria-hidden="true">
+    <svg viewBox="0 0 100 100" fill="none">
+      <path d="M20 84 V22 H58 a20 20 0 0 1 0 40 H40 L72 84" stroke="#fff" stroke-width="6"/>
+      <path d="M30 72 V40 H52 V58 H40" stroke="#fff" stroke-width="5"/>
+    </svg>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow on-dark">India's Organised Gold Procurement Network</span>
+      <h1>Unlock the <em>true value</em> of your gold.</h1>
+      <p class="lead">Scientific testing, transparent valuation, and payment straight to your bank — the same trusted process in every branch.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-gold" onclick="flipCard(true)">Calculate Estimation</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('sell').scrollIntoView({behavior:'smooth'})">Sell Your Gold →</button>
+      </div>
+    </div>
+
+    <div class="flip-scene" id="rate">
+      <div class="flip-card" id="flipCard">
+        <div class="flip-face front">
+          <div class="rate-card">
+            <div class="rate-head">
+              <span class="ttl">Gold Rate Today</span>
+              <span class="live-dot"><i></i> Live</span>
+            </div>
+            <div class="rate-rows">
+              <div class="rate-row">
+                <div class="label"><b>24K Market Rate</b>per 10 g · 999 purity</div>
+                <div class="rate-val" id="marketRate">₹—<small>/10g</small></div>
+              </div>
+              <div class="rate-row office">
+                <div class="label"><b>Our Purchase Rate</b>RANAHA office, today · 22K</div>
+                <div class="rate-val" id="officeRate">₹—<small>/10g</small></div>
+              </div>
+            </div>
+            <div class="rate-foot">
+              <span class="updated" id="updated">Updating…</span>
+              <span class="src">Market: <a href="#" id="srcLink">live feed</a></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-face back">
+          <div class="calc-card">
+            <div class="calc-head">
+              <span class="ttl">Estimate Your Gold Value</span>
+              <button class="calc-close" onclick="flipCard(false)" aria-label="Close calculator">✕</button>
+            </div>
+            <div class="calc-fields" id="calcFields">
+              <div class="row-2">
+                <div class="field">
+                  <label for="calcOrnWeight">Ornament Weight (g)</label>
+                  <input type="number" id="calcOrnWeight" placeholder="e.g. 12" min="0" step="any">
+                </div>
+                <div class="field">
+                  <label for="calcNetWeight">Net Gold Weight (g)</label>
+                  <input type="number" id="calcNetWeight" placeholder="e.g. 11" min="0" step="any">
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="calcKarat">Gold Karat</label>
+                  <select id="calcKarat">
+                    <option value="24">24K</option>
+                    <option value="22" selected>22K</option>
+                    <option value="21">21K</option>
+                    <option value="18">18K</option>
+                    <option value="14">14K</option>
+                    <option value="9">9K</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Gold Type</label>
+                  <div class="toggle-group" id="goldTypeToggle">
+                    <button type="button" class="toggle-opt active" data-val="self">Self Gold</button>
+                    <button type="button" class="toggle-opt" data-val="pledge">Pledge Gold</button>
+                  </div>
+                </div>
+              </div>
+              <button class="calc-btn" onclick="calculateEstimate()">Calculate Estimation</button>
+              <button class="calc-btn-simple" onclick="flipCard(false)">Show Rate</button>
+              <div class="calc-error" id="calcError"></div>
+            </div>
+            <div class="calc-overlay" id="calcOverlay">
+              <span class="r-label">Estimated Value Range</span>
+              <div class="r-range" id="calcRangeVal">₹0 <b>–</b> ₹0</div>
+              <p class="r-note" id="calcResultNote">Based on today's purchase rate. Final value confirmed after in-branch XRF testing.</p>
+              <div class="r-actions">
+                <button class="btn btn-ghost" onclick="resetCalculator()">New Estimate</button>
+                <button class="btn btn-gold" onclick="proceedToSell()">Proceed to Sell →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Five ways to work with your gold.</h2>
+    </div>
+    <div class="svc-strip" id="svcStrip">
+      <div class="svc-strip-item active" data-idx="0">
+        <div class="ssi-bg"></div>
+        <div class="ssi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg></div>
+        <div class="ssi-collapsed">Gold Buying</div>
+        <div class="ssi-expanded">
+          <span class="ssi-tag">Most Popular</span>
+          <h3>Gold Buying</h3>
+          <p>Sell your gold instantly at fair, transparent rates — the heart of what we do. Walk in, get evaluated in front of you, walk out paid.</p>
+          <div class="ssi-meta"><span>Same-day payment</span><span>·</span><span>In-branch testing</span></div>
+          <a class="svc-link" href="#sell">Sell your gold →</a>
+        </div>
+      </div>
+      <div class="svc-strip-item" data-idx="1">
+        <div class="ssi-bg"></div>
+        <div class="ssi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.8"/></svg></div>
+        <div class="ssi-collapsed">Pledge Gold Release</div>
+        <div class="ssi-expanded">
+          <h3>Pledge Gold Release</h3>
+          <p>Have gold pledged with a bank or NBFC? We help clear the outstanding loan and release your ornaments, hassle-free.</p>
+          <a class="svc-link" href="#sell">Learn more →</a>
+        </div>
+      </div>
+      <div class="svc-strip-item" data-idx="2">
+        <div class="ssi-bg"></div>
+        <div class="ssi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="17" r="1.4"/><path d="M10 6h4"/></svg></div>
+        <div class="ssi-collapsed">Digi Gold</div>
+        <div class="ssi-expanded">
+          <h3>Digi Gold</h3>
+          <p>Buy fractional digital gold starting at ₹1 — stored securely, redeemable anytime.</p>
+          <a class="svc-link" href="#sell">Learn more →</a>
+        </div>
+      </div>
+      <div class="svc-strip-item" data-idx="3">
+        <div class="ssi-bg"></div>
+        <div class="ssi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-2 9H7z"/><path d="M5 8 7 5h10l2 3"/></svg></div>
+        <div class="ssi-collapsed">Gold Biscuit Sale</div>
+        <div class="ssi-expanded">
+          <h3>Gold Biscuit Sale</h3>
+          <p>Certified gold biscuits and bars, assured purity, proper billing every time.</p>
+          <a class="svc-link" href="#sell">Learn more →</a>
+        </div>
+      </div>
+      <div class="svc-strip-item" data-idx="4">
+        <div class="ssi-bg"></div>
+        <div class="ssi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h2M14 15h2M8 18h2M14 18h2"/></svg></div>
+        <div class="ssi-collapsed">Gold Purchase on EMI</div>
+        <div class="ssi-expanded">
+          <h3>Gold Purchase on EMI</h3>
+          <p>Own gold today, pay in easy monthly instalments with transparent, no-surprise terms.</p>
+          <a class="svc-link" href="#sell">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div class="sec-head">
+        <span class="eyebrow">From Gold to Payment</span>
+        <h2>Five clear steps. No surprises.</h2>
+      </div>
+      <button class="mandate-btn" onclick="openMandatoryModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="M12 8v5M12 16v.01"/></svg>
+        Customer Mandatories
+      </button>
+    </div>
+    <div class="process-shell">
+      <div class="process-steps" id="processSteps">
+        <div class="p-step active" data-step="0"><div class="num">1</div><div class="p-txt"><h4>Verification</h4><p>Documents required are provided</p></div><div class="p-progress"><div class="p-progress-fill"></div></div></div>
+        <div class="p-step" data-step="1"><div class="num">2</div><div class="p-txt"><h4>Evaluation &amp; Valuation</h4><p>Your gold is tested and valued</p></div><div class="p-progress"><div class="p-progress-fill"></div></div></div>
+        <div class="p-step" data-step="2"><div class="num">3</div><div class="p-txt"><h4>Approval</h4><p>You decide on the sale</p></div><div class="p-progress"><div class="p-progress-fill"></div></div></div>
+        <div class="p-step" data-step="3"><div class="num">4</div><div class="p-txt"><h4>Melting</h4><p>Final testing and correction</p></div><div class="p-progress"><div class="p-progress-fill"></div></div></div>
+        <div class="p-step" data-step="4"><div class="num">5</div><div class="p-txt"><h4>Payment</h4><p>Transaction with all formalities</p></div><div class="p-progress"><div class="p-progress-fill"></div></div></div>
+      </div>
+      <div class="process-detail">
+        <span class="pd-num" id="pdNum">STEP 01</span>
+        <h3 id="pdTitle">Verification</h3>
+        <p class="pd-desc" id="pdDesc">Before anything else, we confirm your identity and the legitimacy of your item. You'll be asked to share valid documents so the process stays fully compliant from the very first minute.</p>
+        <div class="pd-list" id="pdList">
+          <div class="pd-item"><span class="dot"></span>Government-issued photo ID (Aadhaar / PAN / Passport / Voter ID)</div>
+          <div class="pd-item"><span class="dot"></span>Proof of ownership, if requested</div>
+          <div class="pd-item"><span class="dot"></span>A recent photograph for records</div>
+        </div>
+      </div>
+    </div>
+    <p class="journey-note">Every test happens <b>in front of you</b> — purity, weight, and the rate applied are all shown before you accept.</p>
+  </div>
+</section>
+
+<div class="modal-overlay" id="mandateModal" onclick="if(event.target===this) closeMandatoryModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><span class="eyebrow on-dark">Please Read Carefully</span><h3>Customer Mandatories</h3></div>
+      <button class="modal-close" onclick="closeMandatoryModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="intro">By proceeding with a sale at RANAHA Gold Company, you confirm and agree to the following. These terms are non-negotiable and apply to every transaction, at every branch, without exception.</p>
+      <div class="m-rule"><div class="m-num">1</div><div><h5>Lawful ownership only</h5><p>You confirm that the gold or ornaments being sold are lawfully owned by you, and are free of theft, dispute, or any third-party claim.</p></div></div>
+      <div class="m-rule critical"><div class="m-num">2</div><div><h5>If theft is found during verification (KYC stage)</h5><p>If, at any point during KYC or verification, the gold is found or reasonably suspected to be stolen property, the transaction is terminated immediately. The individual presenting the item is handed directly to the police, with no further processing, evaluation, or payment at that stage.</p></div></div>
+      <div class="m-rule critical"><div class="m-num">3</div><div><h5>If theft is discovered after the sale is complete</h5><p>If gold already sold to RANAHA is later found to have been stolen, the seller is legally liable for breach of trust under applicable law, and is required to compensate RANAHA Gold Company for any loss, damages, or legal costs arising from that breach.</p></div></div>
+      <div class="m-rule"><div class="m-num">4</div><div><h5>Original documentation required</h5><p>Valid, original identity documents must be presented for verification. Photocopies or digital copies alone are not accepted for final approval.</p></div></div>
+      <div class="m-rule"><div class="m-num">5</div><div><h5>Cooperation with authorities</h5><p>The seller agrees to cooperate fully with any police or regulatory inquiry connected to the transaction, both at the time of sale and afterward.</p></div></div>
+      <div class="m-rule"><div class="m-num">6</div><div><h5>No exceptions</h5><p>These mandatories apply uniformly to every branch, every transaction, and every customer, without exception.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why RANAHA</span>
+      <h2>Built like an institution, not a counter.</h2>
+    </div>
+    <div class="why-stats">
+      <div class="why-stat"><div class="n">99.9%</div><div class="l">Testing accuracy via XRF</div></div>
+      <div class="why-stat"><div class="n">97%</div><div class="l">Of market value paid to you</div></div>
+      <div class="why-stat"><div class="n">0</div><div class="l">Hidden deductions, ever</div></div>
+      <div class="why-stat"><div class="n">543</div><div class="l">Constituencies covered</div></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Transparent by design</h3>
+        <p>Scientific XRF purity testing is done in the open. Every calculation is shown and explained before you agree to anything.</p>
+        <div class="why-detail"><div><span class="dot"></span>Purity reading shown live, on-screen</div><div><span class="dot"></span>Full rate breakdown before approval</div></div>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <h3>Paid to your bank</h3>
+        <p>Settlement through banking channels only — IMPS, NEFT, RTGS. Traceable, secure, no loose cash changing hands.</p>
+        <div class="why-detail"><div><span class="dot"></span>Same-day settlement in most cases</div><div><span class="dot"></span>Complete digital payment trail</div></div>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Same standard, everywhere</h3>
+        <p>One process, one rate logic, one experience — identical in every constituency we operate.</p>
+        <div class="why-detail"><div><span class="dot"></span>Centrally governed pricing</div><div><span class="dot"></span>Uniform staff training nationwide</div></div>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Precision testing</h3>
+        <p>Every ornament is measured on calibrated scales and tested with lab-grade XRF equipment, accurate to a fraction of a percent.</p>
+        <div class="why-detail"><div><span class="dot"></span>Scales calibrated daily</div><div><span class="dot"></span>Results cross-checked before valuation</div></div>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v4H4z"/><path d="M6 8v12h12V8M9 12h6M9 16h6"/></svg></div>
+        <h3>No hidden charges</h3>
+        <p>The rate you see is the rate you get. Nothing is deducted after the fact — every line of the valuation is itemised on your receipt.</p>
+        <div class="why-detail"><div><span class="dot"></span>Itemised valuation slip, every time</div><div><span class="dot"></span>No surprise fees after approval</div></div>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Compliance &amp; protection</h3>
+        <p>Full KYC, documented approvals, and an auditable trail protect both you and RANAHA at every step of the transaction.</p>
+        <div class="why-detail"><div><span class="dot"></span>Government-compliant KYC process</div><div><span class="dot"></span>Audit trail maintained on every sale</div></div>
+      </div>
+    </div>
+    <p class="why-note">Every branch runs on <b>the same rules, the same rate logic, and the same paperwork</b> — so your experience never depends on which office you walk into.</p>
+  </div>
+</section>
+
+<section id="partner">
+  <div class="wrap">
+    <div class="partner">
+      <div class="partner-inner">
+        <div>
+          <span class="eyebrow on-dark">Territory Partnership</span>
+          <h2>Bring an organised gold network to <em>your constituency.</em></h2>
+          <p>We run the systems, the staff, the capital, and the compliance. You provide local stewardship — and represent a national institution.</p>
+          <div class="partner-stats">
+            <div class="pstat"><div class="n">543</div><div class="l">Parliamentary constituencies</div></div>
+            <div class="pstat"><div class="n">2%</div><div class="l">Monthly commission</div></div>
+            <div class="pstat"><div class="n">97%</div><div class="l">Value paid to customers</div></div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="row"><span>Your role</span><span>Local stewardship</span></div>
+          <div class="row"><span>Gold &amp; capital</span><span>Company owned</span></div>
+          <div class="row"><span>Staff &amp; systems</span><span>Company managed</span></div>
+          <div class="row"><span>Territory</span><span>Exclusive rights</span></div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:18px" onclick="showPartnershipPage()">Explore partnership →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sell" id="sell">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Sell Your Gold</span>
+      <h2>Start your gold sale in two minutes.</h2>
+    </div>
+    <div class="sell-shell">
+      <div class="sell-side">
+        <span class="eyebrow on-dark">What happens next</span>
+        <h3>Real people, <em>real conversation.</em></h3>
+        <p>Share your details and our team calls you back to confirm your nearest branch, walk you through documents to carry, and answer any questions.</p>
+        <div class="sell-points">
+          <div class="sell-point"><span class="dot"></span>We call you back within business hours — no obligation.</div>
+          <div class="sell-point"><span class="dot"></span>Bring a valid ID for KYC; testing happens in front of you.</div>
+          <div class="sell-point"><span class="dot"></span>Approved value is paid directly to your bank account.</div>
+        </div>
+      </div>
+      <div class="sell-form">
+        <div id="sellFormInner">
+          <h4>Request a Callback</h4>
+          <p class="sub">Fill this in and we'll reach out to schedule your visit.</p>
+          <div class="sf-carry" id="sfCarryNote">✓ Your estimation details have been carried over — just add your contact info.</div>
+          <div class="sf-field"><label for="sfName">Full Name</label><input type="text" id="sfName" placeholder="Your full name"></div>
+          <div class="sf-row-2">
+            <div class="sf-field"><label for="sfPhone">Phone Number</label><input type="tel" id="sfPhone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric"></div>
+            <div class="sf-field"><label for="sfCity">City / Constituency</label><input type="text" id="sfCity" placeholder="e.g. Hyderabad"></div>
+          </div>
+          <div class="sf-row-3">
+            <div class="sf-field"><label for="sfOrnWeight">Ornament Weight (g)</label><input type="number" id="sfOrnWeight" placeholder="e.g. 12" min="0" step="any"></div>
+            <div class="sf-field"><label for="sfKarat">Gold Karat</label>
+              <select id="sfKarat"><option value="24">24K</option><option value="22" selected>22K</option><option value="21">21K</option><option value="18">18K</option><option value="14">14K</option><option value="9">9K</option></select>
+            </div>
+            <div class="sf-field"><label>Gold Type</label>
+              <div class="toggle-group" id="sfGoldTypeToggle"><button type="button" class="toggle-opt active" data-val="self">Self</button><button type="button" class="toggle-opt" data-val="pledge">Pledge</button></div>
+            </div>
+          </div>
+          <div class="sf-field"><label for="sfMessage">Message (optional)</label><textarea id="sfMessage" placeholder="Anything you'd like us to know before we call"></textarea></div>
+          <button class="sf-submit" onclick="submitSellForm()">Submit Request →</button>
+          <div class="calc-error" id="sfError" style="color:#b23b3b">Please fill in your name and a valid 10-digit phone number.</div>
+        </div>
+        <div class="sf-confirm" id="sfConfirm">
+          <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h4>Request received, <span id="sfConfirmName"></span>!</h4>
+          <p>Our team will call you on <b id="sfConfirmPhone"></b> shortly to confirm your nearest branch and next steps.</p>
+          <div class="ref" id="sfRef"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="color:#fff">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M20 84 V22 H58 a20 20 0 0 1 0 40 H40 L72 84" stroke="#F8E4A5" stroke-width="8" stroke-linecap="square"/><path d="M30 72 V40 H52 V58 H40" stroke="#fff" stroke-width="7" stroke-linecap="square" opacity=".9"/></svg></span>
+          <span class="brand-name">RANAHA GOLD<small>REAL GOLD · REAL VALUE</small></span>
+        </div>
+        <p>India's organised gold procurement network — transparent valuation, banking-grade discipline, in every constituency.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Customers</h5>
+        <a href="#rate">Today's gold rate</a>
+        <a href="#services">Our services</a>
+        <a href="#journey">How it works</a>
+        <a href="#why">Why RANAHA</a>
+        <a href="#sell">Sell your gold</a>
+      </div>
+      <div class="foot-col">
+        <h5>Partners</h5>
+        <a href="#" onclick="goPartnership();return false;">Territory partnership</a>
+        <a href="#" onclick="goPartnership('ppBenefits');return false;">Partner benefits</a>
+        <a href="#" onclick="goPartnership('ppApply');return false;">Apply now</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="#" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'});return false;">About</a>
+        <a href="#" onclick="openMandatoryModal();return false;">Compliance</a>
+        <a href="#" onclick="document.getElementById('sell').scrollIntoView({behavior:'smooth'});return false;">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 RANAHA Gold Company LLP. All rights reserved.</span>
+      <span class="init">an initiative by <b style="color:var(--gold)">RANAHA</b></span>
+    </div>
+  </div>
+</footer>
+
+</div>
+<!-- ================= END HOME VIEW ================= -->
+
+<!-- ================= PARTNERSHIP PAGE ================= -->
+<div id="partnershipView">
+
+  <header class="pp-nav">
+    <div class="wrap pp-nav-inner">
+      <a class="brand" href="#" onclick="showHomePage();return false;">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M20 84 V22 H58 a20 20 0 0 1 0 40 H40 L72 84" stroke="#F8E4A5" stroke-width="8" stroke-linecap="square"/><path d="M30 72 V40 H52 V58 H40" stroke="#fff" stroke-width="7" stroke-linecap="square" opacity=".9"/></svg></span>
+        <span class="brand-name">RANAHA GOLD<small>REAL GOLD · REAL VALUE</small></span>
+      </a>
+      <button class="pp-back" onclick="showHomePage()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Back to Home
+      </button>
+      <button class="nav-cta" onclick="document.getElementById('ppApply').scrollIntoView({behavior:'smooth'})">Apply Now</button>
+    </div>
+  </header>
+
+  <section class="pp-hero">
+    <div class="wrap">
+      <span class="eyebrow on-dark">Territory Partnership Program</span>
+      <h1>Own the gold trade in <em>your constituency.</em></h1>
+      <p class="lead">Partner with RANAHA to bring an organised, fully-backed gold procurement network to your area — while we fund the capital, run compliance, and provide the systems.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-gold" onclick="document.getElementById('ppApply').scrollIntoView({behavior:'smooth'})">Apply for Partnership →</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('ppBenefits').scrollIntoView({behavior:'smooth'})">See what's included ↓</button>
+      </div>
+      <div class="pp-stats">
+        <div class="pp-stat"><div class="n">543</div><div class="l">Constituencies open for partnership</div></div>
+        <div class="pp-stat"><div class="n">2%</div><div class="l">Monthly commission on volume</div></div>
+        <div class="pp-stat"><div class="n">97%</div><div class="l">Value paid to customers</div></div>
+        <div class="pp-stat"><div class="n">0</div><div class="l">Gold stock you need to fund</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ppBenefits">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Why This Partnership</span>
+        <h2>Built so the risk sits with us, not you.</h2>
+      </div>
+      <div class="pp-benefits-grid">
+        <div class="pp-benefit">
+          <div class="pp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Exclusive Territory Rights</h3>
+          <p>You're the only RANAHA presence in your constituency — no internal competition, ever.</p>
+        </div>
+        <div class="pp-benefit">
+          <div class="pp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg></div>
+          <h3>Zero Capital Risk</h3>
+          <p>All gold stock and working capital is owned and funded by RANAHA. You don't buy inventory.</p>
+        </div>
+        <div class="pp-benefit">
+          <div class="pp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+          <h3>Full Operational Support</h3>
+          <p>Staff hiring guidance, XRF equipment, systems, and training — all provided centrally.</p>
+        </div>
+        <div class="pp-benefit">
+          <div class="pp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
+          <h3>Recurring Monthly Income</h3>
+          <p>Earn a share of every transaction processed in your territory, paid monthly to your bank.</p>
+        </div>
+        <div class="pp-benefit">
+          <div class="pp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/></svg></div>
+          <h3>National Brand Backing</h3>
+          <p>Operate under an established, trusted name with consistent marketing and signage support.</p>
+        </div>
+        <div class="pp-benefit">
+          <div class="pp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>Compliance Handled Centrally</h3>
+          <p>KYC frameworks, audit trails, and regulatory compliance are managed by RANAHA's central team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-compare">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Who Brings What</span>
+        <h2>A clear, honest split of responsibility.</h2>
+      </div>
+      <div class="pp-compare-grid">
+        <div class="pp-compare-card we">
+          <h3>What RANAHA Provides</h3>
+          <div class="pp-compare-list">
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Gold stock &amp; working capital</div>
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Trained evaluators &amp; XRF equipment</div>
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Brand, marketing &amp; signage</div>
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Compliance &amp; legal framework</div>
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Technology &amp; live rate systems</div>
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Ongoing operational support</div>
+          </div>
+        </div>
+        <div class="pp-compare-card you">
+          <h3>What You Bring</h3>
+          <div class="pp-compare-list">
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Local premises (owned or leased)</div>
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Local trust &amp; stewardship</div>
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>On-ground team coordination</div>
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Community relationships</div>
+            <div class="pp-compare-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Day-to-day oversight</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">The Journey</span>
+        <h2>From application to launch.</h2>
+      </div>
+      <div class="pp-roadmap">
+        <div class="pp-road-track">
+          <div class="pp-road-line"><div class="pp-road-line-fill" id="ppRoadFill"></div></div>
+          <div class="pp-road-nodes" id="ppRoadNodes">
+            <button class="pp-road-node active" data-idx="0"><span class="pp-road-dot">1</span><span class="pp-road-label">Apply</span></button>
+            <button class="pp-road-node" data-idx="1"><span class="pp-road-dot">2</span><span class="pp-road-label">Discussion</span></button>
+            <button class="pp-road-node" data-idx="2"><span class="pp-road-dot">3</span><span class="pp-road-label">Territory</span></button>
+            <button class="pp-road-node" data-idx="3"><span class="pp-road-dot">4</span><span class="pp-road-label">Setup</span></button>
+            <button class="pp-road-node" data-idx="4"><span class="pp-road-dot">5</span><span class="pp-road-label">Launch</span></button>
+          </div>
+        </div>
+        <div class="pp-road-detail">
+          <span class="pp-road-num" id="ppRoadNum">STEP 1 OF 5</span>
+          <h3 id="ppRoadTitle">Apply</h3>
+          <p class="pp-road-desc" id="ppRoadDesc">Submit your interest along with your preferred constituency and background — it takes just a couple of minutes.</p>
+          <div class="pp-road-list" id="ppRoadList">
+            <div><span></span>Fill a short application form</div>
+            <div><span></span>No fee, and no obligation to apply</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Earnings Potential</span>
+        <h2>A simple, illustrative example.</h2>
+      </div>
+      <div class="pp-earnings-card">
+        <div>
+          <h3>See how commission adds up.</h3>
+          <p>Your monthly commission is calculated as a share of the total gold transaction volume processed through your constituency branch — paid directly to your bank account every month.</p>
+          <p class="pp-earnings-note">*Illustrative example only. Actual earnings depend on the transaction volume in your constituency and are not guaranteed.</p>
+        </div>
+        <div class="pp-earnings-calc">
+          <div class="pp-ec-row"><span>Monthly gold volume (example)</span><span>₹1,00,00,000</span></div>
+          <div class="pp-ec-row"><span>Partner commission rate</span><span>2%</span></div>
+          <div class="pp-ec-row total"><span>Illustrative monthly earning</span><span>≈ ₹2,00,000</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Common Questions</span>
+        <h2>Everything you're probably wondering.</h2>
+      </div>
+      <div id="ppFaq">
+        <div class="pp-faq-item">
+          <button class="pp-faq-q" onclick="toggleFaq(this)"><span>Do I need to invest in gold stock?</span><span class="pp-faq-icon">+</span></button>
+          <div class="pp-faq-a"><div class="pp-faq-a-inner">No — all gold stock and working capital is owned and funded by RANAHA. Your primary investment is in premises and your local team, not inventory.</div></div>
+        </div>
+        <div class="pp-faq-item">
+          <button class="pp-faq-q" onclick="toggleFaq(this)"><span>Is my territory really exclusive?</span><span class="pp-faq-icon">+</span></button>
+          <div class="pp-faq-a"><div class="pp-faq-a-inner">Yes — each constituency is assigned to a single partner. No other RANAHA presence will operate in your area once your territory is confirmed.</div></div>
+        </div>
+        <div class="pp-faq-item">
+          <button class="pp-faq-q" onclick="toggleFaq(this)"><span>What support do I get to start?</span><span class="pp-faq-icon">+</span></button>
+          <div class="pp-faq-a"><div class="pp-faq-a-inner">Branch setup guidance, XRF testing equipment, staff training, and ongoing operational and compliance support from RANAHA's central team.</div></div>
+        </div>
+        <div class="pp-faq-item">
+          <button class="pp-faq-q" onclick="toggleFaq(this)"><span>How and when is commission paid?</span><span class="pp-faq-icon">+</span></button>
+          <div class="pp-faq-a"><div class="pp-faq-a-inner">Commission is calculated on the transaction volume processed in your territory and paid out monthly through banking channels.</div></div>
+        </div>
+        <div class="pp-faq-item">
+          <button class="pp-faq-q" onclick="toggleFaq(this)"><span>What experience do I need?</span><span class="pp-faq-icon">+</span></button>
+          <div class="pp-faq-a"><div class="pp-faq-a-inner">No prior gold trade experience is required — training is provided. Local trust and the ability to manage day-to-day operations matter most.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-apply" id="ppApply">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Apply Now</span>
+        <h2>Ready to bring RANAHA to your constituency?</h2>
+      </div>
+      <div class="sell-shell">
+        <div class="sell-side">
+          <span class="eyebrow on-dark">Before you apply</span>
+          <h3>No obligation, <em>just a conversation.</em></h3>
+          <p>We review every application personally. Applying doesn't commit you to anything — it starts a conversation with our partnerships team.</p>
+          <div class="sell-points">
+            <div class="sell-point"><span class="dot"></span>We review every application personally, not automatically.</div>
+            <div class="sell-point"><span class="dot"></span>Your territory is reserved exclusively only once approved.</div>
+            <div class="sell-point"><span class="dot"></span>No fee to apply, and no obligation to proceed.</div>
+          </div>
+        </div>
+        <div class="sell-form">
+          <div id="ppFormInner">
+            <h4>Partnership Application</h4>
+            <p class="sub">Tell us a bit about you and your preferred constituency.</p>
+            <div class="sf-field"><label for="paName">Full Name</label><input type="text" id="paName" placeholder="Your full name"></div>
+            <div class="sf-row-2">
+              <div class="sf-field"><label for="paPhone">Phone Number</label><input type="tel" id="paPhone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric"></div>
+              <div class="sf-field"><label for="paCity">Preferred Constituency</label><input type="text" id="paCity" placeholder="e.g. Hyderabad"></div>
+            </div>
+            <div class="sf-row-2">
+              <div class="sf-field"><label for="paOcc">Current Occupation</label><input type="text" id="paOcc" placeholder="e.g. Business owner"></div>
+              <div class="sf-field"><label for="paInvest">Investment Capacity</label>
+                <select id="paInvest">
+                  <option value="under10">Under ₹10L</option>
+                  <option value="10to25">₹10L – ₹25L</option>
+                  <option value="25to50">₹25L – ₹50L</option>
+                  <option value="50plus">₹50L+</option>
+                </select>
+              </div>
+            </div>
+            <div class="sf-field"><label for="paMessage">Message (optional)</label><textarea id="paMessage" placeholder="Anything you'd like our partnerships team to know"></textarea></div>
+            <button class="sf-submit" onclick="submitPartnerForm()">Submit Application →</button>
+            <div class="calc-error" id="paError" style="color:#b23b3b">Please fill in your name and a valid 10-digit phone number.</div>
+          </div>
+          <div class="sf-confirm" id="ppConfirm">
+            <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h4>Application received, <span id="ppConfirmName"></span>!</h4>
+            <p>Our partnerships team will call you on <b id="ppConfirmPhone"></b> to discuss your constituency and next steps.</p>
+            <div class="ref" id="ppRef"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pp-final-cta">
+        <p>Have questions before applying? Scroll back up to the FAQ, or reach out via the Company section in our footer.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-bottom">
+        <span>© 2026 RANAHA Gold Company LLP. All rights reserved.</span>
+        <span class="init">an initiative by <b style="color:var(--gold)">RANAHA</b></span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<!-- ================= END PARTNERSHIP PAGE ================= -->
+
+<script>
+  /* ============================================================
+     VIEW SWITCHING — Home <-> Partnership Page
+     ============================================================ */
+  function showPartnershipPage(){
+    document.getElementById('homeView').style.display = 'none';
+    document.getElementById('partnershipView').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+  function showHomePage(){
+    document.getElementById('partnershipView').style.display = 'none';
+    document.getElementById('homeView').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+  function goPartnership(sectionId){
+    showPartnershipPage();
+    if(sectionId){
+      setTimeout(()=>{
+        const el = document.getElementById(sectionId);
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      }, 60);
+    }
+  }
+
+  /* ============================================================
+     SUPABASE — real, protected form submissions
+     Uses the public "anon" key, which (per our Row Level Security
+     policy) can only INSERT new rows — never read, edit, or delete.
+     ============================================================ */
+  const SUPABASE_URL = 'https://zxrqpruceeafuvayarfk.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp4cnFwcnVjZWVhZnV2YXlhcmZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzMTI5ODksImV4cCI6MjA5ODg4ODk4OX0.k0L721LL3mQ5aSOTZ0mD0iG54XCZnbGGNwJ9dZFj0Ts';
+
+  async function saveLead(payload){
+    try{
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      });
+      return res.ok;
+    }catch(e){
+      console.error('Could not reach Supabase:', e);
+      return false;
+    }
+  }
+
+  /* ============================================================
+     GOLD RATE WIDGET
+     ============================================================ */
+  const OFFICE_RATE_22K = 71850;
+  const GOLD_API_KEY = "";
+  const KARAT_PURITY = { 24: 0.999, 22: 0.916, 21: 0.875, 18: 0.750, 14: 0.585, 9: 0.375 };
+  const RANGE_SPREAD = 0.03;
+
+  const fmt = n => "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits:0});
+  const setVal = (id, v) => { document.getElementById(id).innerHTML = fmt(v) + '<small>/10g</small>'; };
+  function showOffice(){ setVal("officeRate", OFFICE_RATE_22K); }
+
+  async function loadMarketRate(){
+    const PLACEHOLDER = 74120;
+    try{
+      if(!GOLD_API_KEY) throw new Error("no-key");
+      const res = await fetch("https://www.goldapi.io/api/XAU/INR", { headers:{ "x-access-token": GOLD_API_KEY } });
+      if(!res.ok) throw new Error("fetch-failed");
+      const data = await res.json();
+      const per10g = Math.round((data.price_gram_24k || (data.price/31.1035)) * 10);
+      setVal("marketRate", per10g);
+      document.getElementById("srcLink").textContent = "goldapi.io";
+    }catch(e){
+      setVal("marketRate", PLACEHOLDER);
+      document.getElementById("srcLink").textContent = "sample rate";
+    }
+    stamp();
+  }
+  function stamp(){
+    const now = new Date();
+    document.getElementById("updated").textContent =
+      "Updated " + now.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  }
+  showOffice();
+  loadMarketRate();
+
+  /* ============================================================
+     MOBILE MENU
+     ============================================================ */
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function closeMobileMenu(){
+    mobileMenu.classList.remove('show');
+    burgerBtn.setAttribute('aria-expanded','false');
+    burgerBtn.textContent = '☰';
+  }
+  burgerBtn.addEventListener('click', ()=>{
+    const isOpen = mobileMenu.classList.toggle('show');
+    burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    burgerBtn.textContent = isOpen ? '✕' : '☰';
+  });
+
+  /* ============================================================
+     SERVICES — expanding strip, automatic + hover/tap
+     ============================================================ */
+  const pointerFine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const svcStrip = document.getElementById('svcStrip');
+  const svcItems = document.querySelectorAll('.svc-strip-item');
+  const svcMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SVC_AUTO_MS = 4000;
+  let svcCurrent = 0;
+  let svcAutoTimer = null;
+  let svcResumeTimer = null;
+
+  function svcSetActive(idx){
+    svcItems.forEach(x=>x.classList.remove('active'));
+    svcItems[idx].classList.add('active');
+    svcCurrent = idx;
+  }
+  function svcRestartAuto(){
+    clearInterval(svcAutoTimer);
+    if(svcMotionReduced) return;
+    svcAutoTimer = setInterval(()=>{ svcSetActive((svcCurrent + 1) % svcItems.length); }, SVC_AUTO_MS);
+  }
+  function svcPauseAuto(){
+    clearInterval(svcAutoTimer);
+    clearTimeout(svcResumeTimer);
+  }
+  if(svcStrip && svcItems.length){
+    svcSetActive(0);
+    svcRestartAuto();
+    if(pointerFine){
+      svcItems.forEach((it, idx)=>{
+        it.addEventListener('mouseenter', ()=>{ svcPauseAuto(); svcSetActive(idx); });
+      });
+      svcStrip.addEventListener('mouseleave', ()=>{ svcRestartAuto(); });
+    } else {
+      svcItems.forEach((it, idx)=>{
+        it.addEventListener('click', ()=>{
+          svcPauseAuto(); svcSetActive(idx);
+          clearTimeout(svcResumeTimer);
+          svcResumeTimer = setTimeout(svcRestartAuto, 6000);
+        });
+      });
+    }
+  }
+
+  /* ============================================================
+     FLIP CARD — Gold Rate <-> Calculator
+     ============================================================ */
+  function flipCard(showCalc){
+    const card = document.getElementById('flipCard');
+    if(showCalc){ card.classList.add('flipped'); } else { card.classList.remove('flipped'); }
+  }
+  document.getElementById('goldTypeToggle').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.toggle-opt');
+    if(!btn) return;
+    document.querySelectorAll('#goldTypeToggle .toggle-opt').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+  document.getElementById('sfGoldTypeToggle').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.toggle-opt');
+    if(!btn) return;
+    document.querySelectorAll('#sfGoldTypeToggle .toggle-opt').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+
+  let lastCalc = null;
+  function calculateEstimate(){
+    const errEl = document.getElementById('calcError');
+    errEl.classList.remove('show'); errEl.textContent = '';
+    const ornWeight = parseFloat(document.getElementById('calcOrnWeight').value);
+    const netWeight = parseFloat(document.getElementById('calcNetWeight').value);
+    const karat = document.getElementById('calcKarat').value;
+    const goldType = document.querySelector('#goldTypeToggle .toggle-opt.active').dataset.val;
+    let message = '';
+    if(isNaN(ornWeight) || ornWeight <= 0){ message = 'Please enter the ornament weight in grams.'; }
+    else if(isNaN(netWeight) || netWeight <= 0){ message = 'Please enter the net gold weight in grams.'; }
+    else if(netWeight > ornWeight){ message = 'Net gold weight can\'t be more than the ornament weight.'; }
+    if(message){ errEl.textContent = message; errEl.classList.add('show'); return; }
+    const ratePerKaratPer10g = OFFICE_RATE_22K * (KARAT_PURITY[karat] / KARAT_PURITY[22]);
+    const estimate = (netWeight / 10) * ratePerKaratPer10g;
+    const low = estimate * (1 - RANGE_SPREAD);
+    const high = estimate * (1 + RANGE_SPREAD);
+    document.getElementById('calcRangeVal').innerHTML =
+      `${fmt(Math.round(low)).replace('/10g','')} <b>–</b> ${fmt(Math.round(high)).replace('/10g','')}`;
+    document.getElementById('calcResultNote').textContent =
+      `${karat}K rate: ₹${Math.round(ratePerKaratPer10g).toLocaleString('en-IN')}/10g · Final value confirmed after in-branch XRF testing.`;
+    lastCalc = { ornWeight, netWeight, karat, goldType };
+    document.getElementById('calcFields').classList.add('blurred');
+    document.getElementById('calcOverlay').classList.add('show');
+  }
+  function resetCalculator(){
+    document.getElementById('calcFields').classList.remove('blurred');
+    document.getElementById('calcOverlay').classList.remove('show');
+  }
+  function proceedToSell(){
+    if(lastCalc){
+      document.getElementById('sfOrnWeight').value = lastCalc.ornWeight;
+      document.getElementById('sfKarat').value = lastCalc.karat;
+      document.querySelectorAll('#sfGoldTypeToggle .toggle-opt').forEach(b=>{
+        b.classList.toggle('active', b.dataset.val === lastCalc.goldType);
+      });
+      document.getElementById('sfCarryNote').classList.add('show');
+    }
+    flipCard(false);
+    document.getElementById('sell').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>document.getElementById('sfName').focus(), 500);
+  }
+  async function submitSellForm(){
+    const errEl = document.getElementById('sfError');
+    errEl.classList.remove('show');
+    const name = document.getElementById('sfName').value.trim();
+    const phone = document.getElementById('sfPhone').value.trim();
+    const phoneValid = /^\d{10}$/.test(phone);
+    if(!name || !phoneValid){ errEl.classList.add('show'); return; }
+
+    const submitBtn = document.querySelector('#sellFormInner .sf-submit');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    const ok = await saveLead({
+      form_type: 'sell_gold',
+      full_name: name,
+      phone: phone,
+      city: document.getElementById('sfCity').value.trim(),
+      karat: document.getElementById('sfKarat').value,
+      gold_type: document.querySelector('#sfGoldTypeToggle .toggle-opt.active').dataset.val,
+      ornament_weight: parseFloat(document.getElementById('sfOrnWeight').value) || null,
+      message: document.getElementById('sfMessage').value.trim()
+    });
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Request →';
+
+    if(!ok){
+      errEl.textContent = 'Something went wrong sending your request. Please try again in a moment.';
+      errEl.classList.add('show');
+      return;
+    }
+
+    const ref = 'RG' + Date.now().toString().slice(-8);
+    document.getElementById('sfConfirmName').textContent = name.split(' ')[0];
+    document.getElementById('sfConfirmPhone').textContent = phone;
+    document.getElementById('sfRef').textContent = 'Reference ID: ' + ref;
+    document.getElementById('sellFormInner').style.display = 'none';
+    document.getElementById('sfConfirm').classList.add('show');
+  }
+
+  /* ============================================================
+     PROCESS — hover/tap + automatic advance
+     ============================================================ */
+  const PROCESS_DATA = [
+    { num: "STEP 01", title: "Verification", desc: "Before anything else, we confirm your identity and the legitimacy of your item. You'll be asked to share valid documents so the process stays fully compliant from the very first minute.",
+      items: ["Government-issued photo ID (Aadhaar / PAN / Passport / Voter ID)","Proof of ownership, if requested","A recent photograph for records"] },
+    { num: "STEP 02", title: "Evaluation & Valuation", desc: "Once verification is complete, we move to evaluating your gold. It's tested using XRF technology and weighed on a calibrated scale, with every reading shown to you as it happens.",
+      items: ["XRF purity testing, done in your presence","Weight measurement on calibrated scales","Estimated value calculated live using today's purchase rate"] },
+    { num: "STEP 03", title: "Approval", desc: "You're walked through the full valuation before anything is finalised. This step is entirely about your decision to proceed with the sale.",
+      items: ["Full valuation breakdown explained clearly","No pressure, no obligation at any point","You may decline here with no charge"] },
+    { num: "STEP 04", title: "Melting", desc: "Once approved, your gold is melted for a final, definitive purity and weight check. If the melted result differs from the earlier estimate, a correction is applied and explained to you.",
+      items: ["Approved gold is melted for final testing","Final weight and purity re-confirmed","Any correction to the earlier estimate is shared and applied"] },
+    { num: "STEP 05", title: "Payment", desc: "With the final value confirmed, payment is released through official banking channels, along with a digital receipt and all documentation completed on the spot.",
+      items: ["Payment via IMPS / NEFT / RTGS","Digital receipt issued","All documentation and formalities completed"] }
+  ];
+  function renderStep(i){
+    const d = PROCESS_DATA[i];
+    document.getElementById('pdNum').textContent = d.num;
+    document.getElementById('pdTitle').textContent = d.title;
+    document.getElementById('pdDesc').textContent = d.desc;
+    document.getElementById('pdList').innerHTML = d.items.map(t=>`<div class="pd-item"><span class="dot"></span>${t}</div>`).join('');
+    document.querySelectorAll('.p-step').forEach(s=>s.classList.toggle('active', Number(s.dataset.step)===i));
+  }
+  const processShell = document.querySelector('.process-shell');
+  const canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const AUTO_MS = 4500;
+  let currentStep = 0;
+  let autoTimer = null;
+  let resumeTimer = null;
+  function playProgress(idx){
+    document.querySelectorAll('.p-progress-fill').forEach(f=>{ f.classList.remove('running'); f.style.width = '0%'; });
+    if(motionReduced) return;
+    const fill = document.querySelectorAll('.p-progress-fill')[idx];
+    if(fill){ void fill.offsetWidth; fill.style.animationDuration = AUTO_MS + 'ms'; fill.classList.add('running'); }
+  }
+  function goToStep(idx, restartTimer){
+    currentStep = idx;
+    renderStep(idx);
+    playProgress(idx);
+    if(restartTimer !== false && !motionReduced) restartAutoTimer();
+  }
+  function restartAutoTimer(){
+    clearInterval(autoTimer);
+    autoTimer = setInterval(()=>{ goToStep((currentStep + 1) % PROCESS_DATA.length, false); }, AUTO_MS);
+  }
+  function pauseAuto(){ clearInterval(autoTimer); clearTimeout(resumeTimer); }
+  function scheduleResume(delay){ clearTimeout(resumeTimer); resumeTimer = setTimeout(()=>{ goToStep(currentStep); }, delay); }
+  document.querySelectorAll('.p-step').forEach(step=>{
+    const idx = Number(step.dataset.step);
+    if(canHover){ step.addEventListener('mouseenter', ()=>{ pauseAuto(); goToStep(idx); }); }
+    else { step.addEventListener('click', ()=>{ pauseAuto(); goToStep(idx, false); scheduleResume(6000); }); }
+  });
+  if(canHover && processShell){ processShell.addEventListener('mouseleave', ()=>{ goToStep(currentStep); }); }
+  goToStep(0);
+
+  /* ============================================================
+     CUSTOMER MANDATORIES MODAL
+     ============================================================ */
+  function openMandatoryModal(){
+    document.getElementById('mandateModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMandatoryModal(){
+    document.getElementById('mandateModal').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeMandatoryModal(); });
+
+  /* ============================================================
+     PARTNERSHIP PAGE — FAQ accordion
+     ============================================================ */
+  function toggleFaq(btn){
+    const item = btn.closest('.pp-faq-item');
+    const answer = item.querySelector('.pp-faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('#ppFaq .pp-faq-item.open').forEach(el=>{
+      el.classList.remove('open');
+      el.querySelector('.pp-faq-a').style.maxHeight = null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  /* ============================================================
+     PARTNERSHIP PAGE — interactive roadmap (auto-advance)
+     ============================================================ */
+  const ROADMAP_DATA = [
+    { title: "Apply", desc: "Submit your interest along with your preferred constituency and background — it takes just a couple of minutes.",
+      items: ["Fill a short application form", "No fee, and no obligation to apply"] },
+    { title: "Discussion", desc: "Our partnerships team reviews your application and reaches out directly to understand your goals.",
+      items: ["Personal review, not automatic approval", "A real conversation with our team"] },
+    { title: "Territory Confirmation", desc: "Once approved, your constituency is reserved exclusively for you — no other RANAHA presence will operate there.",
+      items: ["Exclusive territory lock-in", "Confirmed in writing before setup begins"] },
+    { title: "Setup & Training", desc: "Branch setup guidance, staff training, and systems go live — all supported centrally by RANAHA.",
+      items: ["XRF equipment & systems provided", "Staff hiring and training support"] },
+    { title: "Launch", desc: "Your territory opens, transactions begin, and monthly commission starts flowing to your bank account.",
+      items: ["Go-live support on day one", "Monthly commission payouts begin"] }
+  ];
+  const ppRoadNodes = document.querySelectorAll('.pp-road-node');
+  const ppRoadTrack = document.querySelector('.pp-road-track');
+  const ppRoadFill = document.getElementById('ppRoadFill');
+  const roadMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const roadHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const ROAD_AUTO_MS = 4200;
+  let roadCurrent = 0;
+  let roadAutoTimer = null;
+  let roadResumeTimer = null;
+
+  function renderRoad(idx){
+    const d = ROADMAP_DATA[idx];
+    document.getElementById('ppRoadNum').textContent = `STEP ${idx+1} OF ${ROADMAP_DATA.length}`;
+    document.getElementById('ppRoadTitle').textContent = d.title;
+    document.getElementById('ppRoadDesc').textContent = d.desc;
+    document.getElementById('ppRoadList').innerHTML = d.items.map(t=>`<div><span></span>${t}</div>`).join('');
+    ppRoadNodes.forEach(n=>n.classList.toggle('active', Number(n.dataset.idx)===idx));
+    if(ppRoadFill){ ppRoadFill.style.width = (idx/(ROADMAP_DATA.length-1))*100 + '%'; }
+  }
+  function goRoad(idx, restart){
+    roadCurrent = idx;
+    renderRoad(idx);
+    if(restart !== false && !roadMotionReduced) restartRoadTimer();
+  }
+  function restartRoadTimer(){
+    clearInterval(roadAutoTimer);
+    roadAutoTimer = setInterval(()=>{ goRoad((roadCurrent + 1) % ROADMAP_DATA.length, false); }, ROAD_AUTO_MS);
+  }
+  function pauseRoad(){ clearInterval(roadAutoTimer); clearTimeout(roadResumeTimer); }
+  ppRoadNodes.forEach(node=>{
+    const idx = Number(node.dataset.idx);
+    if(roadHover){
+      node.addEventListener('mouseenter', ()=>{ pauseRoad(); goRoad(idx); });
+    } else {
+      node.addEventListener('click', ()=>{
+        pauseRoad(); goRoad(idx, false);
+        clearTimeout(roadResumeTimer);
+        roadResumeTimer = setTimeout(()=>goRoad(roadCurrent), 6000);
+      });
+    }
+  });
+  if(roadHover && ppRoadTrack){ ppRoadTrack.addEventListener('mouseleave', ()=>{ goRoad(roadCurrent); }); }
+  goRoad(0);
+
+  /* ============================================================
+     PARTNERSHIP PAGE — Application form
+     ============================================================ */
+  async function submitPartnerForm(){
+    const errEl = document.getElementById('paError');
+    errEl.classList.remove('show');
+    const name = document.getElementById('paName').value.trim();
+    const phone = document.getElementById('paPhone').value.trim();
+    const phoneValid = /^\d{10}$/.test(phone);
+    if(!name || !phoneValid){ errEl.classList.add('show'); return; }
+
+    const submitBtn = document.querySelector('#ppFormInner .sf-submit');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    const ok = await saveLead({
+      form_type: 'partnership',
+      full_name: name,
+      phone: phone,
+      city: document.getElementById('paCity').value.trim(),
+      occupation: document.getElementById('paOcc').value.trim(),
+      investment_capacity: document.getElementById('paInvest').value,
+      message: document.getElementById('paMessage').value.trim()
+    });
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Application →';
+
+    if(!ok){
+      errEl.textContent = 'Something went wrong sending your application. Please try again in a moment.';
+      errEl.classList.add('show');
+      return;
+    }
+
+    const ref = 'RGP' + Date.now().toString().slice(-8);
+    document.getElementById('ppConfirmName').textContent = name.split(' ')[0];
+    document.getElementById('ppConfirmPhone').textContent = phone;
+    document.getElementById('ppRef').textContent = 'Reference ID: ' + ref;
+    document.getElementById('ppFormInner').style.display = 'none';
+    document.getElementById('ppConfirm').classList.add('show');
+  }
+
+  // scroll reveal
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if("IntersectionObserver" in window && !reduce){
+    const items = document.querySelectorAll(".why-card, .p-step, .pp-benefit");
+    const io = new IntersectionObserver((es)=>{
+      es.forEach((en)=>{ if(en.isIntersecting){ en.target.style.opacity=1; en.target.style.transform="translateY(0)"; io.unobserve(en.target);} });
+    },{threshold:.15});
+    items.forEach(n=>{ n.style.opacity=0; n.style.transform="translateY(14px)"; n.style.transition="opacity .5s, transform .5s"; io.observe(n); });
+    setTimeout(()=>items.forEach(n=>{n.style.opacity=1;n.style.transform="translateY(0)";}),1200);
+  }
+</script>
+</body>
+</html>
