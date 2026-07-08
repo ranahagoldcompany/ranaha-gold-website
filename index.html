@@ -282,6 +282,7 @@
   footer{background:var(--navy);color:#C7D0EC;padding:60px 0 28px;border-top:1px solid var(--line-d)}
   .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;padding-bottom:40px;border-bottom:1px solid var(--line-d)}
   .foot-brand .brand-name{color:#fff}
+  .foot-logo{width:100%;max-width:220px;height:auto;display:block;margin-bottom:14px;border-radius:8px}
   .foot-brand p{font-size:13.5px;color:var(--muted-d);margin-top:16px;max-width:26em}
   .foot-col h5{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:600}
   .foot-col a{display:block;font-size:14px;color:#C7D0EC;margin-bottom:10px;transition:color .2s}
@@ -518,11 +519,11 @@
             </div>
             <div class="rate-rows">
               <div class="rate-row">
-                <div class="label"><b>24K Market Rate</b>per 10 g · 999 purity</div>
+                <div class="label"><b>22K Reference Rate</b>per 10 g · IBJA, live</div>
                 <div class="rate-val" id="marketRate">₹—<small>/10g</small></div>
               </div>
               <div class="rate-row office">
-                <div class="label"><b>Our Purchase Rate</b>RANAHA office, today · 22K</div>
+                <div class="label"><b>Our Purchase Rate</b>Auto-set at 97% of reference</div>
                 <div class="rate-val" id="officeRate">₹—<small>/10g</small></div>
               </div>
             </div>
@@ -841,10 +842,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <div class="brand" style="color:#fff">
-          <span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M20 84 V22 H58 a20 20 0 0 1 0 40 H40 L72 84" stroke="#F8E4A5" stroke-width="8" stroke-linecap="square"/><path d="M30 72 V40 H52 V58 H40" stroke="#fff" stroke-width="7" stroke-linecap="square" opacity=".9"/></svg></span>
-          <span class="brand-name">RANAHA GOLD<small>REAL GOLD · REAL VALUE</small></span>
-        </div>
+        <img src="LOGO.jpg" alt="RANAHA Gold Company" class="foot-logo">
         <p>India's organised gold procurement network — transparent valuation, banking-grade discipline, in every constituency.</p>
       </div>
       <div class="foot-col">
@@ -1213,14 +1211,14 @@
   async function loadRatesFromSupabase(){
     try{
       const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/gold_rates?id=eq.1&select=market_rate_24k,purchase_rate_22k`,
+        `${SUPABASE_URL}/rest/v1/gold_rates?id=eq.1&select=reference_rate_22k,purchase_rate_22k`,
         { headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` } }
       );
       if(!res.ok) throw new Error('fetch-failed');
       const rows = await res.json();
       if(!rows.length) throw new Error('no-data');
       const row = rows[0];
-      setVal("marketRate", Math.round(row.market_rate_24k));
+      setVal("marketRate", Math.round(row.reference_rate_22k));
       setVal("officeRate", Math.round(row.purchase_rate_22k));
       currentOfficeRate22k = row.purchase_rate_22k;
       document.getElementById("srcLink").textContent = "RANAHA daily rate";
